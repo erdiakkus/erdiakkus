@@ -1,0 +1,6 @@
+{
+  "appId": "uk.lifeintheuk.practice",
+  "appName": "Life in the UK",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#12305a" }
+}
