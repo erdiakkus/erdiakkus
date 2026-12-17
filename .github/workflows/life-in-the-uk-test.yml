@@ -1,0 +1,29 @@
+# Tests and builds the Life in the UK app on every push. Nothing is published from here:
+# the app is used privately as a Claude artifact (see life-in-the-uk/README.md).
+name: Life in the UK — test
+
+on:
+  push:
+    paths: ['life-in-the-uk/**', '.github/workflows/life-in-the-uk-test.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: life-in-the-uk
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: life-in-the-uk/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
