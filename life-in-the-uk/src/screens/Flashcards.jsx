@@ -5,7 +5,7 @@ import { pickWeighted } from '../lib/engine.js';
 import { Header, Bar } from './ui.jsx';
 
 // Flip cards built from the one-answer questions: read, recall, then reveal.
-export default function Flashcards({ data, go, record, params }) {
+export default function Flashcards({ data, go, back, record, params }) {
   const [ch, setCh] = useState(params.ch || 0);
   const cards = useMemo(() => {
     const pool = QUESTIONS.filter((q) => q.type === 'single' && (!ch || q.ch === ch));
@@ -29,7 +29,7 @@ export default function Flashcards({ data, go, record, params }) {
 
   return (
     <div className="screen">
-      <Header title="Flashcards" onBack={() => history.back()} right={!done && <span className="muted">{i + 1}/{cards.length}</span>} />
+      <Header title="Flashcards" onBack={back} right={!done && <span className="muted">{i + 1}/{cards.length}</span>} />
       <div className="chips">
         <button className={!ch ? 'on' : ''} onClick={() => pickChapter(0)}>All</button>
         {CHAPTERS.map((c) => <button key={c.id} className={ch === c.id ? 'on' : ''} onClick={() => pickChapter(c.id)}>{c.short}</button>)}

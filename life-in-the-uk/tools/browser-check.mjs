@@ -30,7 +30,7 @@ async function run(scheme) {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  page.on('dialog', (d) => d.accept());
+  page.on('dialog', (d) => { errors.push('native dialog used: ' + d.message()); d.dismiss(); });
   const shot = async (name) => page.screenshot({ path: `${shots}${scheme}-${String(++n).padStart(2, '0')}-${name}.png` });
   const answer = async () => {
     const hint = await page.locator('.qhint').innerText();
@@ -85,6 +85,8 @@ async function run(scheme) {
       if (m === 0 && i === 5) { await page.getByRole('button', { name: /answered/ }).click(); await shot('mock-grid'); await page.getByRole('button', { name: /answered/ }).click(); }
       await page.getByRole('button', { name: i === 23 ? 'Submit' : 'Next', exact: true }).click();
     }
+    if (m === 0) await shot('mock-confirm');
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Submit' }).click();
     await page.getByRole('heading', { name: /Pass|Not passed/ }).waitFor();
     if (m === 0) await shot('mock-results');
     await page.locator('button.secondary', { hasText: 'Home' }).click();

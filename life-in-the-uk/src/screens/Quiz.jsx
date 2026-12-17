@@ -5,7 +5,7 @@ import { pickWeighted, prepare, isCorrect, mistakes } from '../lib/engine.js';
 import { Header, Bar, QuestionCard, Explanation, toggle } from './ui.jsx';
 
 // Practice session with instant feedback. Modes: practice (chapter), quick, mistakes.
-export default function Quiz({ data, go, record, params }) {
+export default function Quiz({ data, go, back, record, params }) {
   const asked = useMemo(() => {
     let pool = QUESTIONS;
     let n = params.size || 10;
@@ -55,7 +55,7 @@ export default function Quiz({ data, go, record, params }) {
   if (!asked.length) {
     return (
       <div className="screen">
-        <Header title={title} onBack={() => history.back()} />
+        <Header title={title} onBack={back} />
         <p className="card">No questions here yet.</p>
       </div>
     );
@@ -80,7 +80,7 @@ export default function Quiz({ data, go, record, params }) {
   const ok = checked && isCorrect(cur, selected);
   return (
     <div className="screen session">
-      <Header title={title} onBack={() => history.back()} right={<span className="muted">{i + 1}/{asked.length}</span>} />
+      <Header title={title} onBack={back} right={<span className="muted">{i + 1}/{asked.length}</span>} />
       <Bar value={i + (checked ? 1 : 0)} max={asked.length} />
       <QuestionCard asked={cur} selected={selected} reveal={checked} onToggle={(n) => setSelected((s) => toggle(cur, s, n))} />
       {checked && <Explanation asked={cur} ok={ok} title={ok ? 'Correct' : 'Not quite'} />}

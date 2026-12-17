@@ -5,6 +5,7 @@ import {
   pickWeighted, updateStat, readiness, chapterProgress, mistakes, formatTime, weight,
 } from '../src/lib/engine.js';
 import { load, save, exportJson, importJson, EMPTY } from '../src/lib/store.js';
+import { merge } from '../src/lib/cloud.js';
 
 const rng = () => mulberry32(42);
 
@@ -108,5 +109,16 @@ describe('store', () => {
     expect(() => importJson('{"hello":1}')).toThrow();
     const st = mem(); st.setItem('lituk_v1', '{broken');
     expect(load(st)).toEqual(EMPTY);
+  });
+});
+
+describe('sync merge', () => {
+  it('keeps the more practised record and joins mocks', () => {
+    const local = { v: 1, stats: { a: { seen: 3, last: 5 }, b: { seen: 1, last: 1 } }, mocks: [{ date: 2 }, { date: 3 }], settings: { theme: 'dark' } };
+    const cloud = { v: 1, stats: { a: { seen: 2, last: 9 }, c: { seen: 4 } }, mocks: [{ date: 1 }, { date: 2 }], settings: { theme: 'auto' } };
+    const m = merge(local, cloud);
+    expect(m.stats).toEqual({ a: { seen: 3, last: 5 }, b: { seen: 1, last: 1 }, c: { seen: 4 } });
+    expect(m.mocks.map((x) => x.date)).toEqual([1, 2, 3]);
+    expect(merge(local, null)).toBe(local);
   });
 });

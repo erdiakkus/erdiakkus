@@ -1,10 +1,10 @@
 import { QUESTIONS } from '../data/questions.js';
 import { Header } from './ui.jsx';
 
-export default function About() {
+export default function About({ back }) {
   return (
     <div className="screen">
-      <Header title="About" onBack={() => history.back()} />
+      <Header title="About" onBack={back} />
       <section className="card prose">
         <p>This is an independent practice app for the Life in the UK test. It is not affiliated with the Home Office or the UK government, and its questions are not the questions of the real test.</p>
         <p>The {QUESTIONS.length} questions are written from the facts in the official handbook, <i>Life in the United Kingdom: A Guide for New Residents</i> (3rd edition), which is what the test is based on. Read the handbook as well as practising.</p>

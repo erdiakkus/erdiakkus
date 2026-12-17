@@ -2,7 +2,7 @@
 
 A practice app for the Life in the UK test: full mock exams (24 questions, 45 minutes, pass at 18), practice by handbook chapter with explanations, a mistakes review, flashcards and a readiness score. Free, offline, no ads, no account; progress stays on the device.
 
-Built with React and Vite. Runs in any browser and can be added to the home screen (PWA).
+Built with React and Vite. Runs privately as a Claude artifact, or in any browser.
 
 | Home | Mock test | Practice | Updated since 2013 | Results |
 | --- | --- | --- | --- | --- |
@@ -39,14 +39,16 @@ npm run build          # production build in dist/
 npm run check:browser  # end-to-end run in Chromium (needs Playwright), screenshots in tests/screenshots/
 ```
 
-## Web
+## Where it runs
 
-Published with GitHub Pages by `.github/workflows/life-in-the-uk-pages.yml`: every push runs the tests and builds; a push to `main` also deploys. One-time setting: repository Settings > Pages > Source: **GitHub Actions**. Open the site on a phone and use "Add to Home Screen" to install it; it works offline after the first visit.
+For private use, as a Claude artifact that only its owner can open: https://claude.ai/artifact/9PzWybKvs4c616hXMTJSMo. There, progress is saved to the owner's private Claude storage (capabilities `db` and `user`, in `src/lib/cloud.js`), so it follows them between devices; backups save through the `downloads` capability. Confirmations are drawn in the page, as browser dialogs are blocked there.
 
-Release: bump `VERSION` in `public/sw.js` so installed copies update.
+To update it: `npm run build`, then republish the files in `dist/` (except `sw.js`) to the same artifact. Anywhere else (`npm run dev`, any static host) the app falls back to localStorage.
+
+`.github/workflows/life-in-the-uk-test.yml` runs the tests and the build on every push; nothing is deployed publicly.
 
 ## Türkçe özet
 
-Life in the UK sınavına hazırlık uygulaması: gerçek sınav formatında deneme sınavı (24 soru, 45 dakika, 18 doğru ile geçer), bölüm bölüm alıştırma ve açıklamalar, yanlışları tekrar, kartlar ve hazır olma puanı. Ücretsiz, reklamsız, internetsiz çalışır; veriler sadece telefonda kalır. Web'de açılır, telefonda "Ana ekrana ekle" ile uygulama gibi kurulur. 2013 el kitabından bu yana değişen bilgiler (Kral III. Charles, Brexit, Senedd, seçmen kimliği vb.) ayrıca işaretlenir ve el kitabındaki eski cevap da gösterilir.
+Life in the UK sınavına hazırlık uygulaması: gerçek sınav formatında deneme sınavı (24 soru, 45 dakika, 18 doğru ile geçer), bölüm bölüm alıştırma ve açıklamalar, yanlışları tekrar, kartlar ve hazır olma puanı. Ücretsiz, reklamsız, internetsiz çalışır; veriler sadece telefonda kalır. Yalnızca sana açık bir Claude sayfası olarak çalışır; ilerleme hesabına kaydedilir. 2013 el kitabından bu yana değişen bilgiler (Kral III. Charles, Brexit, Senedd, seçmen kimliği vb.) ayrıca işaretlenir ve el kitabındaki eski cevap da gösterilir.
 
 Bu uygulama resmi değildir; Home Office ile bağlantısı yoktur. Resmi el kitabını da okuyun.

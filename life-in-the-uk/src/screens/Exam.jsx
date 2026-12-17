@@ -26,7 +26,7 @@ function Intro({ go }) {
   );
 }
 
-function Running({ data, setData, go }) {
+function Running({ data, setData, go, back, ask }) {
   const asked = useMemo(() => buildMock(QUESTIONS, data.stats).map((q) => prepare(q)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []);
@@ -72,11 +72,11 @@ function Running({ data, setData, go }) {
   const answered = answers.filter((a, k) => a.length === asked[k].correct.length).length;
   const setSel = (fn) => setAnswers((all) => all.map((a, k) => (k === i ? fn(a) : a)));
 
-  const confirmSubmit = () => {
+  const confirmSubmit = async () => {
     const missing = asked.length - answered;
-    if (window.confirm(missing ? `${missing} question${missing === 1 ? ' is' : 's are'} not answered. Submit anyway?` : 'Submit your answers?')) submit();
+    if (await ask(missing ? `${missing} question${missing === 1 ? ' is' : 's are'} not answered. Submit anyway?` : 'Submit your answers?', 'Submit')) submit();
   };
-  const leave = () => { if (window.confirm('Leave the test? Your answers will be lost.')) history.back(); };
+  const leave = async () => { if (await ask('Leave the test? Your answers will be lost.', 'Leave')) back(); };
 
   return (
     <div className="screen session">
