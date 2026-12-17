@@ -23,6 +23,9 @@ export default function Practice({ data, go }) {
       <button className="card chapter all" onClick={() => start(0)}>
         <div><b>All chapters</b><span className="muted">{QUESTIONS.length} questions · unseen and weak first</span></div>
       </button>
+      <button className="card chapter updates" onClick={() => go('quiz', { mode: 'updates', key: Date.now() })}>
+        <div><b>What has changed since 2013</b><span className="muted">{QUESTIONS.filter((q) => q.current).length} questions · King Charles III, Brexit, Senedd, voter ID and more</span></div>
+      </button>
       {CHAPTERS.map((c) => {
         const p = prog[c.id] || { total: 0, seen: 0, mastered: 0 };
         return (

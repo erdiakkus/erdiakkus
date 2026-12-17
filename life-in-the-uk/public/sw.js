@@ -1,6 +1,6 @@
 // Offline support: cache the app shell on first load, then serve cache-first.
 // Bump VERSION on each release so installed copies pick up the new build.
-const VERSION = 'lituk-1.0.0';
+const VERSION = 'lituk-1.1.0';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest'])));

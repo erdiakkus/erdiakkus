@@ -62,23 +62,15 @@ export function buildMock(questions, stats = {}, rng = Math.random, now = Date.n
 // Turns a bank question into an asked question with shuffled options.
 // True/false keeps its order so "True" is always first.
 export function prepare(q, rng = Math.random) {
-  const order = q.type === 'tf' ? [0, 1] : shuffle(q.options.map((_, i) => i), rng);
-  return {
-    id: q.id,
-    ch: q.ch,
-    type: q.type,
-    q: q.q,
-    x: q.x,
-    order,
-    options: order.map((i) => q.options[i]),
-    correct: order.map((i, pos) => (q.correct.includes(i) ? pos : -1)).filter((p) => p >= 0),
-  };
+  return restore(q, q.type === 'tf' ? [0, 1] : shuffle(q.options.map((_, i) => i), rng));
 }
 
-// Rebuilds an asked question from the bank and a saved option order (for reviewing past mocks).
+// Builds an asked question from a bank question and an option order (also used to
+// review past mocks, which store only the order).
 export function restore(q, order) {
   return {
     id: q.id, ch: q.ch, type: q.type, q: q.q, x: q.x, order,
+    updated: !!q.updated, handbook: q.handbook || null,
     options: order.map((i) => q.options[i]),
     correct: order.map((i, pos) => (q.correct.includes(i) ? pos : -1)).filter((p) => p >= 0),
   };

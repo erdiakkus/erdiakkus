@@ -56,7 +56,23 @@ async function run(scheme) {
   }
   await page.getByText('Wrong answers are saved').waitFor();
   await shot('practice-done');
-  await page.locator('button.secondary', { hasText: 'Home' }).click();
+  await page.getByRole('button', { name: 'Home' , exact: true }).first().click();
+
+  // Updates since 2013: answer one question and check the handbook note appears when relevant.
+  await page.getByRole('button', { name: 'Practise', exact: true }).click();
+  await page.getByRole('button', { name: /What has changed since 2013/ }).click();
+  for (let i = 0; i < 8; i++) {
+    const updated = await page.locator('.badge').count();
+    await answer();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    if (updated) {
+      await page.locator('.hb').waitFor();
+      await shot('updated-question');
+      break;
+    }
+    await page.getByRole('button', { name: 'Next question' }).click();
+  }
+  await page.getByRole('button', { name: 'Back' }).click();
 
   // Three mock tests so readiness appears.
   for (let m = 0; m < 3; m++) {

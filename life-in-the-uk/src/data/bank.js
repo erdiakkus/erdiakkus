@@ -11,6 +11,8 @@ export const S = (q, correct, w1, w2, w3, x) => make('single', q, [correct, w1, 
 export const T = (statement, isTrue, x) =>
   make('tf', statement, ['True', 'False'], [isTrue ? 0 : 1], x);
 export const M = (q, right, wrong, x) => make('two', q, [...right, ...wrong], [0, 1], x);
+// Marks a question whose answer has changed since the 2013 handbook; `handbook` says what the handbook says.
+export const U = (item, handbook) => ({ ...item, updated: true, handbook });
 export const C = (right, wrong, x) => make('statement', 'Which of these statements is correct?', [right, wrong], [0], x);
 
 export function hashId(text) {

@@ -29,7 +29,7 @@ export default function App() {
     document.documentElement.dataset.theme = t === 'auto' ? '' : t;
   }, [data.settings.theme]);
 
-  // Each navigation adds a history entry, so the browser and Android back button work.
+  // Each navigation adds a history entry, so the browser and phone back button work.
   useEffect(() => {
     history.replaceState({ name: 'home', params: {} }, '');
     const onPop = (e) => setRoute(e.state?.name ? e.state : { name: 'home', params: {} });

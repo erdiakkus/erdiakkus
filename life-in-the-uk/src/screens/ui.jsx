@@ -30,7 +30,7 @@ export function QuestionCard({ asked, selected, onToggle, reveal }) {
   const multi = asked.type === 'two';
   return (
     <section className="qcard">
-      <p className="qhint">{instruction(asked)}</p>
+      <p className="qhint">{instruction(asked)}{asked.updated && <span className="badge">Updated since the 2013 handbook</span>}</p>
       <h2 className="qtext">{asked.q}</h2>
       <div className="options" role={multi ? 'group' : 'radiogroup'}>
         {asked.options.map((opt, i) => {
@@ -48,6 +48,17 @@ export function QuestionCard({ asked, selected, onToggle, reveal }) {
           );
         })}
       </div>
+    </section>
+  );
+}
+
+// Explanation shown after answering, plus what the handbook says when the fact has changed.
+export function Explanation({ asked, title, ok }) {
+  return (
+    <section className={'feedback ' + (ok ? 'ok' : 'bad')} role="status">
+      <b>{title}</b>
+      <p>{asked.x}</p>
+      {asked.handbook && <p className="hb"><b>Handbook note:</b> {asked.handbook} The official test is based on the handbook, so know both.</p>}
     </section>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { QUESTIONS } from '../data/questions.js';
 import { CHAPTERS } from '../data/chapters.js';
 import { pickWeighted, prepare, isCorrect, mistakes } from '../lib/engine.js';
-import { Header, Bar, QuestionCard, toggle } from './ui.jsx';
+import { Header, Bar, QuestionCard, Explanation, toggle } from './ui.jsx';
 
 // Practice session with instant feedback. Modes: practice (chapter), quick, mistakes.
 export default function Quiz({ data, go, record, params }) {
@@ -10,6 +10,7 @@ export default function Quiz({ data, go, record, params }) {
     let pool = QUESTIONS;
     let n = params.size || 10;
     if (params.mode === 'practice' && params.ch) pool = QUESTIONS.filter((q) => q.ch === params.ch);
+    if (params.mode === 'updates') { pool = QUESTIONS.filter((q) => q.current); n = pool.length; }
     if (params.mode === 'mistakes') { pool = mistakes(QUESTIONS, data.stats); n = Math.min(pool.length, 20); }
     return pickWeighted(pool, n, data.stats).map((q) => prepare(q));
     // Questions are fixed for the session even as stats change.
@@ -48,7 +49,7 @@ export default function Quiz({ data, go, record, params }) {
     return () => removeEventListener('keydown', onKey);
   });
 
-  const title = params.mode === 'mistakes' ? 'Mistakes' : params.mode === 'quick' ? 'Quick 10'
+  const title = params.mode === 'mistakes' ? 'Mistakes' : params.mode === 'updates' ? 'Since 2013' : params.mode === 'quick' ? 'Quick 10'
     : params.ch ? CHAPTERS.find((c) => c.id === params.ch)?.short : 'All chapters';
 
   if (!asked.length) {
@@ -82,12 +83,7 @@ export default function Quiz({ data, go, record, params }) {
       <Header title={title} onBack={() => history.back()} right={<span className="muted">{i + 1}/{asked.length}</span>} />
       <Bar value={i + (checked ? 1 : 0)} max={asked.length} />
       <QuestionCard asked={cur} selected={selected} reveal={checked} onToggle={(n) => setSelected((s) => toggle(cur, s, n))} />
-      {checked && (
-        <section className={'feedback ' + (ok ? 'ok' : 'bad')} role="status">
-          <b>{ok ? 'Correct' : 'Not quite'}</b>
-          <p>{cur.x}</p>
-        </section>
-      )}
+      {checked && <Explanation asked={cur} ok={ok} title={ok ? 'Correct' : 'Not quite'} />}
       <div className="actions">
         {checked
           ? <button className="primary big" onClick={next}>{i + 1 >= asked.length ? 'See result' : 'Next question'}</button>

@@ -26,9 +26,18 @@ describe('question bank', () => {
     if (q.type === 'two') expect(q.q).toMatch(/TWO/);
   });
 
-  it('does not ask questions whose handbook answer is now out of date', () => {
-    const stale = /European Union|EU member|Queen Elizabeth II is|current monarch|Prince Charles|God Save the Queen|\b108\b/i;
-    for (const q of QUESTIONS) expect(`${q.q} ${q.options.join(' ')}`).not.toMatch(stale);
+  it('keeps time-sensitive topics in the updates file, where they are dated and explained', () => {
+    const stale = /European Union|EU member|Queen Elizabeth II is|current monarch|Prince Charles|God Save the (Queen|King)|\b108\b|£5,000|jury service|TV licence|Lottery/i;
+    for (const q of QUESTIONS.filter((x) => !x.current)) expect(`${q.q} ${q.options.join(' ')}`).not.toMatch(stale);
+  });
+
+  it('tells the learner what the handbook says for every updated answer', () => {
+    const updated = QUESTIONS.filter((q) => q.updated);
+    expect(updated.length).toBeGreaterThanOrEqual(20);
+    for (const q of updated) {
+      expect(q.current).toBe(true);
+      expect(q.handbook).toMatch(/handbook/i);
+    }
   });
 
   it('does not repeat a question text with the same answer', () => {

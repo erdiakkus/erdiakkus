@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BY_ID } from '../data/questions.js';
 import { CHAPTERS } from '../data/chapters.js';
 import { EXAM, restore, isCorrect, formatTime } from '../lib/engine.js';
-import { Header, QuestionCard } from './ui.jsx';
+import { Header, QuestionCard, Explanation } from './ui.jsx';
 
 export default function Results({ data, go, params }) {
   const mock = data.mocks.find((m) => m.date === params.at) || data.mocks.at(-1);
@@ -49,10 +49,7 @@ export default function Results({ data, go, params }) {
         return (
           <div key={k} className="review">
             <QuestionCard asked={asked} selected={sel} reveal onToggle={() => {}} />
-            <section className={'feedback ' + (ok ? 'ok' : 'bad')}>
-              <b>{ok ? 'Correct' : sel.length ? 'Wrong' : 'Not answered'}</b>
-              <p>{asked.x}</p>
-            </section>
+            <Explanation asked={asked} ok={ok} title={ok ? 'Correct' : sel.length ? 'Wrong' : 'Not answered'} />
           </div>
         );
       })}

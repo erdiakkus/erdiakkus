@@ -5,9 +5,7 @@ import './styles.css';
 
 createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>);
 
-// Service worker for offline use on the web. Not needed inside the Android app,
-// where the files are bundled.
-const isNative = !!window.Capacitor?.isNativePlatform?.();
-if ('serviceWorker' in navigator && import.meta.env.PROD && !isNative) {
+// Service worker: the app keeps working offline once it has been opened.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }

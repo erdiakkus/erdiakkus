@@ -74,7 +74,7 @@ export const CH5 = [
     'The Welsh Assembly (now called the Senedd) sits in Cardiff.'),
   S('Where is the Northern Ireland Assembly based?', 'Stormont, Belfast', 'Edinburgh', 'Armagh', 'Westminster',
     'The Northern Ireland Assembly sits at Stormont in Belfast.'),
-  S('Which voting system is used for the Scottish Parliament, the Welsh Assembly and the Northern Ireland Assembly?', 'A form of proportional representation', 'First past the post', 'Appointment by the Prime Minister', 'Election by MPs',
+  S('Which voting system is used for the Scottish Parliament, the Senedd (Welsh Parliament) and the Northern Ireland Assembly?', 'A form of proportional representation', 'First past the post', 'Appointment by the Prime Minister', 'Election by MPs',
     'The devolved legislatures use forms of proportional representation.'),
   T('Policy and laws on defence and foreign affairs remain with the UK government and are not devolved.', true,
     'Defence, foreign affairs, immigration, taxation and social security are among the matters kept by the UK government.'),

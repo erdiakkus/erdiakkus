@@ -49,6 +49,7 @@ export default function Flashcards({ data, go, record, params }) {
               <>
                 <span className="flash-answer">{card.options[0]}</span>
                 <span className="muted small">{card.x}</span>
+                {card.handbook && <span className="hb small"><b>Handbook note:</b> {card.handbook}</span>}
               </>
             ) : <span className="muted small">Think of the answer, then tap to reveal</span>}
           </button>

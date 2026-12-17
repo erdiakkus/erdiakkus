@@ -42,6 +42,8 @@ Method: public store listings and review aggregators only. The APKs themselves w
 ## Decisions for this app
 
 - Free, no ads, no account, offline, data stays on the device (backup file export/import).
+- Current facts that differ from the 2013 handbook are included, marked, and shown with the handbook's answer.
+- Published as a web app (GitHub Pages, installable PWA), not an APK.
 - Own question bank written from the handbook's facts, each question tagged with its chapter and carrying a short explanation; a data test checks every question's structure.
 - All four question shapes, mixed in mocks in roughly the real proportions.
 - Mock mode hides answers until the end; practice mode explains every answer at once.

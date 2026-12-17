@@ -346,7 +346,7 @@ export const CH3 = [
   S('In which year was the Good Friday Agreement signed?', '1998', '1922', '1972', '2007',
     'The Good Friday Agreement was signed in 1998; the Northern Ireland Assembly was elected in 1999.'),
   S('In which year were the Scottish Parliament and the Welsh Assembly first elected?', '1999', '1997', '1707', '2010',
-    'Under Tony Blair\'s government, the Scottish Parliament and Welsh Assembly were created in 1999.'),
+    'Under Tony Blair\'s government, the Scottish Parliament and the Welsh Assembly (renamed the Senedd in 2020) were created in 1999.'),
   S('Which Prime Minister\'s government, elected in 1997, introduced devolution to Scotland and Wales?', 'Tony Blair', 'John Major', 'Gordon Brown', 'David Cameron',
     'Tony Blair became Prime Minister in 1997.'),
   S('Which parties formed the coalition government in 2010?', 'The Conservatives and the Liberal Democrats', 'Labour and the Liberal Democrats', 'Labour and the Conservatives', 'The Conservatives and the SNP',
